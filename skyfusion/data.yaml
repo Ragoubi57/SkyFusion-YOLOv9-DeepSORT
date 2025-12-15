@@ -1,0 +1,13 @@
+train: ../train/images
+val: ../valid/images
+test: ../test/images
+
+nc: 3
+names: ['Aircraft', 'ship', 'vehicle']
+
+roboflow:
+  workspace: pranav-durai-gg3r7
+  project: aerial-object-detection-fgh52
+  version: 1
+  license: CC BY 4.0
+  url: https://universe.roboflow.com/pranav-durai-gg3r7/aerial-object-detection-fgh52/dataset/1

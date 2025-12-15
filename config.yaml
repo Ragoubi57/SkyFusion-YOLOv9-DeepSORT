@@ -1,0 +1,148 @@
+# YOLOv9 SkyFusion Training Configuration
+# Optimized for Kaggle T4/P100 GPUs with limited memory
+
+# Dataset Configuration
+dataset:
+  name: "SkyFusion"
+  path: "./skyfusion"  # Path to dataset folder
+  data_yaml: "./skyfusion/data.yaml"
+  nc: 3  # Number of classes
+  names: ['Aircraft', 'ship', 'vehicle']
+  
+# Model Configuration
+model:
+  name: "yolov9c"  # Options: yolov9t, yolov9s, yolov9m, yolov9c, yolov9e
+  pretrained: true
+  weights: "yolov9c.pt"  # Pretrained weights
+  input_size: 640  # Image input size (640 for speed, 1280 for accuracy)
+  
+# Training Hyperparameters (Optimized for Kaggle GPU)
+training:
+  epochs: 100
+  batch_size: 8  # Reduced for T4 GPU memory (16GB)
+  workers: 2  # Number of data loading workers
+  device: "0"  # GPU device (0 for single GPU, or "cpu")
+  
+  # Optimizer settings
+  optimizer: "AdamW"  # Options: SGD, Adam, AdamW
+  learning_rate: 0.001
+  momentum: 0.937  # For SGD
+  weight_decay: 0.0005
+  
+  # Learning rate scheduler
+  scheduler: "cosine"  # Options: cosine, linear, step
+  warmup_epochs: 3
+  warmup_momentum: 0.8
+  warmup_bias_lr: 0.1
+  
+  # Loss weights
+  box_loss: 7.5
+  cls_loss: 0.5
+  dfl_loss: 1.5
+  
+  # Data augmentation
+  augmentation:
+    hsv_h: 0.015  # HSV-Hue augmentation
+    hsv_s: 0.7    # HSV-Saturation augmentation
+    hsv_v: 0.4    # HSV-Value augmentation
+    degrees: 10.0  # Rotation degrees
+    translate: 0.1  # Translation
+    scale: 0.5     # Scaling
+    shear: 0.0     # Shear
+    perspective: 0.0  # Perspective
+    flipud: 0.0    # Vertical flip probability
+    fliplr: 0.5    # Horizontal flip probability
+    mosaic: 1.0    # Mosaic augmentation probability
+    mixup: 0.1     # MixUp augmentation probability
+    copy_paste: 0.0  # Copy-paste augmentation
+    
+  # Multi-scale training
+  multi_scale: true
+  scale_min: 0.5
+  scale_max: 1.5
+  
+  # Mixed precision training (for memory efficiency)
+  amp: true  # Automatic Mixed Precision
+  
+  # Regularization
+  dropout: 0.0
+  label_smoothing: 0.0
+  
+  # Early stopping
+  patience: 50  # Epochs to wait for improvement
+  
+  # Checkpointing
+  save_period: 10  # Save checkpoint every N epochs
+  save_best: true
+  
+# Validation Configuration
+validation:
+  val_period: 1  # Validate every N epochs
+  conf_threshold: 0.001  # Confidence threshold for NMS
+  iou_threshold: 0.7  # IoU threshold for NMS
+  max_det: 300  # Maximum detections per image
+  
+# Test/Evaluation Configuration
+evaluation:
+  conf_threshold: 0.25
+  iou_threshold: 0.45
+  max_det: 300
+  save_json: true
+  save_txt: true
+  plots: true
+  
+# DeepSORT Tracking Configuration
+tracking:
+  max_age: 30  # Maximum frames to keep track alive without detection
+  min_hits: 3  # Minimum hits to confirm a track
+  iou_threshold: 0.3  # IoU threshold for matching
+  max_dist: 0.2  # Maximum cosine distance for matching
+  nn_budget: 100  # Maximum size of appearance descriptors gallery
+  
+# Inference Configuration
+inference:
+  conf_threshold: 0.25
+  iou_threshold: 0.45
+  max_det: 300
+  device: "0"
+  agnostic_nms: false
+  visualize: true
+  save_txt: true
+  save_conf: true
+  save_crop: false
+  line_thickness: 2
+  hide_labels: false
+  hide_conf: false
+  
+# Logging Configuration
+logging:
+  use_wandb: false  # Set to true to use Weights & Biases
+  use_tensorboard: true
+  project_name: "yolov9-skyfusion"
+  experiment_name: "aerial-detection"
+  log_interval: 10  # Log every N batches
+  
+# Paths
+paths:
+  project_dir: "./runs"
+  train_dir: "./runs/train"
+  val_dir: "./runs/val"
+  test_dir: "./runs/test"
+  weights_dir: "./weights"
+  logs_dir: "./logs"
+  
+# Kaggle-specific settings
+kaggle:
+  enabled: true
+  dataset_path: "/kaggle/input/skyfusion"  # Path in Kaggle
+  output_path: "/kaggle/working"
+  save_weights: true
+  
+# Memory optimization settings
+optimization:
+  cache_images: false  # Cache images in RAM (set false for large datasets)
+  image_weights: false  # Use weighted image selection
+  rect_training: false  # Rectangular training
+  single_cls: false  # Train as single-class dataset
+  cuda_empty_cache: true  # Empty CUDA cache between epochs
+  gradient_accumulation: 1  # Accumulate gradients over N batches

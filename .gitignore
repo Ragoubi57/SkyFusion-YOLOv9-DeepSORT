@@ -1,0 +1,52 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Environments
+.env
+.venv
+env/
+venv/
+ENV/
+env.bak/
+venv.bak/
+
+# IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Jupyter Notebooks
+.ipynb_checkpoints
+*/.ipynb_checkpoints/*
+
+# Project Specific - Large Data
+# Keep the directory structure but ignore large image/label files
+skyfusion/train/images/
+skyfusion/train/labels/
+skyfusion/valid/images/
+skyfusion/valid/labels/
+skyfusion/test/images/
+skyfusion/test/labels/
+# Exception: Keep READMEs or sample files if needed
+!skyfusion/README.dataset.txt
+!skyfusion/README.roboflow.txt
+
+# Training Outputs
+runs/
+wandb/
+results/
+models/
+*.pt
+*.pth
+*.onnx
+
+# Logs
+*.log
+*.csv
+
+# OS Generated
+.DS_Store
+Thumbs.db
